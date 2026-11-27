@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hızlı Çekiliş: İlk 50 Kişiye Özel!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ffd700;
+        }
+        .icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #f0f0f0;
+            padding: 5px;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .countdown {
+            background: #ffeb3b;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #555;
+        }
+        .highlight {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input[type="tel"]:focus {
+            border-color: #ffd700;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .loading-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 50px;
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+        .sms-alert {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-top: 15px;
+            color: #2e7d32;
+        }
+        .footer-note {
+            font-size: 11px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-form">
+        <div class="icons">
+            <!-- Brawl Stars ve Roblox İkonları (Placeholder) -->
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/c5/Brawl_Stars_logo.svg/1200px-Brawl_Stars_logo.svg.png" class="icon" alt="Brawl Stars">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Roblox_Logo.png" class="icon" alt="Roblox">
+        </div>
+        
+        <h1>⚡ HIZLI ÇEKİLİŞ: SON FRS! ⚡</h1>
+        <div class="countdown">İlk 50 Kişiye Anında Hediye! Kalan: <span id="timer">00:05:00</span></div>
+        
+        <p>Tekrarlanan <strong>Brawl Pass</strong> ve <strong>800 Robux</strong> paketi kazanmak için numaranı doğrula!</p>
+        <p class="highlight">Sadece telefon numaranız gerekiyor. Ödül, iTunes Hediye Kartı olarak anında aktarılacak.</p>
+        
+        <div class="input-group">
+            <label for="phone">📱 Telefon Numaranızı Girin (SMS Onayı İçin):</label>
+            <input type="tel" id="phone" placeholder="05XX XXX XX XX" value="+90">
+        </div>
+
+        <button class="btn" onclick="startProcess()">HEMEN KAZAN &gt;</button>
+        
+        <p class="footer-note">*İşlem tamamlanınca SMS ile kod gönderilecektir. Fatura düşmesi "Hediye Kodu Aktivasyonu"dur.</p>
+    </div>
+
+    <!-- Yükleme Ekranı -->
+    <div class="container loading-screen" id="loading-screen">
+        <div class="spinner"></div>
+        <h2>🔄 Kod Teslim Alınıyor...</h2>
+        <p>Apple iTunes Hediye Kartı satın alma işlemi başlatıldı.</p>
+        <p id="loading-text" style="font-size: 13px; color: #666;">Lütfen bekleyin, sunucuya bağlanılıyor...</p>
+    </div>
+
+    <!-- Başarı Ekranı -->
+    <div class="container success-screen" id="success-screen">
+        <div class="success-icon">✅</div>
+        <h2>Tebrikler! Kod Teslim Alındı.</h2>
+        <p>Brawl Pass ve Robux kodunuz hazırlanıyor.</p>
+        <div class="sms-alert">
+            📩 <strong>SMS Bekleniyor:</strong><br>
+            Telefonunuza gelen "iTunes Hediye Kartı Satın Alımı" mesajını onaylayın. Bu aslında ödülünüzün aktivasyon kodudur. Lütfen hemen onaylayın!
+        </div>
+        <p style="margin-top:15px; font-size:12px; color:#888;">İşlem ID: #BRW-8821-XZ</p>
+    </div>
+
+    <script>
+        // Geri Sayım Sayacı
+        let time = 300; // 5 dakika
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            let minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            timerElement.textContent = 
+                (minutes < 10 ? "0" : "") + minutes + ":" + 
+                (seconds < 10 ? "0" : "") + seconds;
+            if (time > 0) time--;
+        }, 1000);
+
+        function startProcess() {
+            const phone = document.getElementById('phone').value;
+            if (phone.length < 5) {
+                alert("Lütfen geçerli bir telefon numarası girin!");
+                return;
+            }
+
+            // Formu gizle, yükleme ekranını göster
+            document.getElementById('main-form').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'flex';
+
+            // Simüle edilmiş yükleme adımları
+            const loadingText = document.getElementById('loading-text');
+            
+            setTimeout(() => {
+                loadingText.innerHTML = "🔐 Numara doğrulanıyor...";
+            }, 1000);
+
+            setTimeout(() => {
+                loadingText.innerHTML = "🛒 iTunes Hediye Kartı sepete eklendi...";
+            }, 2500);
+
+            setTimeout(() => {
+                loadingText.innerHTML = "✅ Kod başarıyla teslim alındı!";
+            }, 4000);
+
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('success-screen').style.display = 'block';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
