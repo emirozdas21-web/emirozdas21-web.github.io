@@ -7,184 +7,534 @@
 <meta name="description" content="Basit web siteleri, oyun ödül scriptleri, bot ve otomasyon çözümleri. Hızlı teslim, uygun fiyat.">
 <style>
     :root {
-        --bg: #0f172a;
-        --card: #1e293b;
+        --bg: #0b1120;
+        --card: #151f35;
+        --card2: #1a2742;
         --accent: #22d3ee;
         --accent2: #a78bfa;
+        --pink: #f472b6;
         --text: #e2e8f0;
         --muted: #94a3b8;
+        --border: #26334f;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
         font-family: 'Segoe UI', Tahoma, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.6;
+        overflow-x: hidden;
     }
-    header {
-        padding: 60px 20px 40px;
-        text-align: center;
-        background: radial-gradient(ellipse at top, #1e293b 0%, var(--bg) 70%);
+
+    /* ===== NAVBAR ===== */
+    nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 100;
+        background: rgba(11,17,32,.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
-    header h1 {
-        font-size: clamp(26px, 5vw, 42px);
+    .logo {
+        font-weight: 800;
+        font-size: 18px;
         background: linear-gradient(90deg, var(--accent), var(--accent2));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        text-decoration: none;
     }
-    header p { color: var(--muted); margin-top: 12px; max-width: 640px; margin-left: auto; margin-right: auto; }
-    .badge-row { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .badge {
-        background: var(--card);
-        border: 1px solid #334155;
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 13px;
+    nav a.nav-link {
         color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        margin-left: 22px;
+        transition: color .2s;
     }
-    main { max-width: 1000px; margin: 0 auto; padding: 20px; }
-    section { margin: 50px 0; }
-    h2 { font-size: 24px; margin-bottom: 20px; }
+    nav a.nav-link:hover { color: var(--accent); }
+    .nav-cta {
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        color: #0b1120 !important;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 999px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 20px 60px;
+        position: relative;
+    }
+    .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: .35;
+        z-index: -1;
+    }
+    .blob.b1 { width: 420px; height: 420px; background: #0ea5e9; top: -80px; left: -100px; animation: float 9s ease-in-out infinite; }
+    .blob.b2 { width: 380px; height: 380px; background: #7c3aed; bottom: -60px; right: -80px; animation: float 11s ease-in-out infinite reverse; }
+    .blob.b3 { width: 260px; height: 260px; background: #db2777; top: 40%; left: 60%; animation: float 13s ease-in-out infinite; }
+    @keyframes float {
+        0%,100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-30px) scale(1.08); }
+    }
+    .hero h1 {
+        font-size: clamp(32px, 6vw, 56px);
+        font-weight: 800;
+        line-height: 1.15;
+    }
+    .hero h1 span {
+        background: linear-gradient(90deg, var(--accent), var(--accent2), var(--pink));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shine 4s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+    .hero p.sub {
+        color: var(--muted);
+        max-width: 620px;
+        margin: 18px auto 0;
+        font-size: 17px;
+    }
+    .hero-visual {
+        margin-top: 44px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .mini-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 24px;
+        min-width: 150px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        transition: transform .25s;
+    }
+    .mini-card:hover { transform: translateY(-6px) scale(1.03); }
+    .mini-card .ico { font-size: 30px; }
+    .mini-card .t { font-weight: 700; font-size: 15px; margin-top: 6px; }
+    .mini-card .d { color: var(--muted); font-size: 12px; }
+    .scroll-hint {
+        position: absolute;
+        bottom: 26px;
+        color: var(--muted);
+        font-size: 13px;
+        animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+    section { margin: 70px 0; scroll-margin-top: 80px; }
+    .sec-title {
+        font-size: clamp(22px, 4vw, 30px);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+    .sec-sub { text-align: center; color: var(--muted); margin-bottom: 34px; }
+
+    /* ===== SERVICES ===== */
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 20px;
     }
     .card {
-        background: var(--card);
-        border: 1px solid #334155;
-        border-radius: 14px;
-        padding: 24px;
-        transition: transform .2s, border-color .2s;
+        background: linear-gradient(160deg, var(--card), var(--card2));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+        transition: transform .25s, border-color .25s, box-shadow .25s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 18px; }
+    .card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(34,211,238,.12), transparent 45%);
+        opacity: 0;
+        transition: opacity .3s;
+        pointer-events: none;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(34,211,238,.12); }
+    .card:hover::before { opacity: 1; }
+    .card .ico-wrap {
+        width: 52px; height: 52px;
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 26px;
+        background: linear-gradient(135deg, rgba(34,211,238,.15), rgba(167,139,250,.15));
+        border: 1px solid var(--border);
+        margin-bottom: 16px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 14px; }
     .price {
         display: inline-block;
-        margin-top: 12px;
+        margin-top: 14px;
         background: rgba(34,211,238,.1);
         color: var(--accent);
         border: 1px solid rgba(34,211,238,.3);
-        padding: 4px 12px;
+        padding: 5px 14px;
         border-radius: 8px;
         font-size: 13px;
         font-weight: 600;
     }
-    .steps { counter-reset: step; }
-    .step {
-        display: flex;
-        gap: 16px;
-        align-items: flex-start;
-        margin-bottom: 18px;
+    .card .cta-mini {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--accent2);
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: .25s;
     }
-    .step::before {
-        counter-increment: step;
-        content: counter(step);
-        min-width: 36px; height: 36px;
+    .card:hover .cta-mini { opacity: 1; transform: translateY(0); }
+
+    /* ===== MOCKUP PORTFOLIO ===== */
+    .mockups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+    .mockup {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--card);
+        box-shadow: 0 20px 50px rgba(0,0,0,.4);
+        transition: transform .3s;
+    }
+    .mockup:hover { transform: scale(1.02); }
+    .mockup .bar {
+        display: flex; gap: 6px;
+        padding: 10px 14px;
+        background: #0d1526;
+        border-bottom: 1px solid var(--border);
+    }
+    .mockup .bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mockup .bar i:nth-child(1){background:#f87171} .mockup .bar i:nth-child(2){background:#fbbf24} .mockup .bar i:nth-child(3){background:#34d399}
+    .mockup .screen { padding: 22px; min-height: 170px; }
+    .mockup .screen h4 { font-size: 15px; margin-bottom: 10px; color: var(--accent); }
+    .mockup .screen p { font-size: 13px; color: var(--muted); }
+    .mockup .skel { height: 10px; border-radius: 6px; background: #26334f; margin-bottom: 10px; }
+    .mockup .skel.w60 { width: 60%; } .mockup .skel.w80 { width: 80%; } .mockup .skel.w40 { width: 40%; }
+    .mockup .btn-demo {
+        display: inline-block; margin-top: 12px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        color: #0b1120; font-weight: 700; font-size: 12px;
+        padding: 7px 16px; border-radius: 999px;
+    }
+
+    /* ===== STEPS ===== */
+    .steps { max-width: 640px; margin: 0 auto; }
+    .step {
+        display: flex; gap: 18px; align-items: flex-start;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 16px;
+        transition: border-color .25s, transform .25s;
+    }
+    .step:hover { border-color: var(--accent); transform: translateX(6px); }
+    .step .num {
+        min-width: 44px; height: 44px;
         background: linear-gradient(135deg, var(--accent), var(--accent2));
-        color: #0f172a;
-        font-weight: 700;
+        color: #0b1120; font-weight: 800; font-size: 18px;
         border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
     }
+    .step h3 { font-size: 16px; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 14px; }
+
+    /* ===== FAQ ===== */
+    details {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+    }
+    summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+        list-style: none;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: '+'; color: var(--accent); font-size: 20px; transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+    /* ===== CTA ===== */
     .cta {
         text-align: center;
-        background: linear-gradient(135deg, #1e293b, #312e81);
+        background:
+            radial-gradient(ellipse at top, rgba(34,211,238,.12), transparent 60%),
+            radial-gradient(ellipse at bottom, rgba(167,139,250,.12), transparent 60%),
+            linear-gradient(135deg, #131c33, #1e1b4b);
         border: 1px solid #4338ca;
-        border-radius: 16px;
-        padding: 40px 20px;
+        border-radius: 22px;
+        padding: 56px 24px;
     }
-    .cta a {
-        display: inline-block;
-        margin-top: 16px;
-        background: linear-gradient(90deg, var(--accent), var(--accent2));
-        color: #0f172a;
-        font-weight: 700;
-        padding: 14px 32px;
-        border-radius: 999px;
+    .cta h2 { font-size: clamp(24px, 4vw, 34px); margin-bottom: 10px; }
+    .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+    .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa, .btn-mail {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 700; font-size: 16px;
+        padding: 15px 34px; border-radius: 999px;
         text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
     }
-    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 20px; }
+    .btn-wa {
+        background: linear-gradient(90deg, #25d366, #128c7e);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(37,211,102,.3);
+    }
+    .btn-mail {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+    .btn-wa:hover, .btn-mail:hover { transform: translateY(-3px); }
+
+    footer {
+        text-align: center; color: var(--muted); font-size: 13px;
+        padding: 36px 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+        nav a.nav-link:not(.nav-cta) { display: none; }
+        .hero { padding-top: 100px; }
+    }
 </style>
 </head>
 <body>
 
-<header>
-    <h1>Web Hizmetleri</h1>
-    <p>İşletmeniz veya projeniz için hızlı, temiz ve çalışır web çözümleri. Tek sayfalık sitelerden oyun/ödül scriptlerine kadar.</p>
-    <div class="badge-row">
-        <span class="badge">⚡ Hızlı Teslim</span>
-        <span class="badge">💰 Uygun Fiyat</span>
-        <span class="badge">🔧 Özel Çözüm</span>
-        <span class="badge">🇹🇷 Türkçe Destek</span>
+<nav>
+    <a class="logo" href="#top">⚡ Web Hizmetleri</a>
+    <div>
+        <a class="nav-link" href="#hizmetler">Hizmetler</a>
+        <a class="nav-link" href="#ornekler">Örnekler</a>
+        <a class="nav-link" href="#surec">Süreç</a>
+        <a class="nav-link" href="#sss">SSS</a>
+        <a class="nav-link nav-cta" href="https://wa.me/905518502395">İletişim</a>
     </div>
+</nav>
+
+<header class="hero" id="top">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+
+    <h1>Fikrini <span>Satişe Dönüştür.</span><br>Hızlı. Temiz. Uygun Fiyat.</h1>
+    <p class="sub">İşletmen veya projen için profesyonel web siteleri, oyun ödül scriptleri, botlar ve otomasyon çözümleri. Tek kişilik ekip — ama kurumsal kalite.</p>
+
+    <div class="hero-visual">
+        <div class="mini-card"><div class="ico">🌐</div><div class="t">Web Sitesi</div><div class="d">1-3 günde teslim</div></div>
+        <div class="mini-card"><div class="ico">🎮</div><div class="t">Oyun Scripti</div><div class="d">Özel sistemler</div></div>
+        <div class="mini-card"><div class="ico">🤖</div><div class="t">Bot & Otomasyon</div><div class="d">İşini kolaylaştır</div></div>
+        <div class="mini-card"><div class="ico">🛠️</div><div class="t">Hata Düzeltme</div><div class="d">Aynı gün çözüm</div></div>
+    </div>
+
+    <div class="scroll-hint">↓ Kaydır</div>
 </header>
 
 <main>
 
-    <section>
-        <h2>Neler Yapıyorum?</h2>
+    <section id="hizmetler" class="reveal">
+        <h2 class="sec-title">Hizmetlerim</h2>
+        <p class="sec-sub">Her hizmet kartına tıklayarak doğrudan WhatsApp'tan teklif isteyebilirsin.</p>
         <div class="grid">
-            <div class="card">
-                <h3>🌐 Web Sitesi Kurulumu</h3>
-                <p>İşletmeniz için tanıtım sitesi, landing page veya portfolyo. Mobil uyumlu, hızlı açılan, temiz tasarım.</p>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20web%20sitesi%20hizmeti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">🌐</div>
+                <h3>Web Sitesi Kurulumu</h3>
+                <p>İşletmen için tanıtım sitesi, landing page veya portfolyo. Mobil uyumlu, hızlı açılan, temiz tasarım.</p>
                 <span class="price">1.500 – 4.000 TL</span>
-            </div>
-            <div class="card">
-                <h3>🎮 Oyun & Ödül Scriptleri</h3>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20oyun%20%C3%B6d%C3%BCl%20scripti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">🎮</div>
+                <h3>Oyun & Ödül Scriptleri</h3>
                 <p>Brawl Stars, Roblox ve benzeri oyunlar için topluluk/ödül sayfaları. Kayıt, referans ve sayaç sistemleriyle.</p>
                 <span class="price">2.000 – 6.000 TL</span>
-            </div>
-            <div class="card">
-                <h3>🤖 Bot & Otomasyon</h3>
-                <p>Telegram/Discord botları, basit veri çekme araçları ve tekrarlayan işleri otomatikleştiren scriptler.</p>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20bot%20veya%20otomasyon%20hizmeti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">🤖</div>
+                <h3>Bot & Otomasyon</h3>
+                <p>Telegram/Discord botları, veri çekme araçları ve tekrarlayan işleri otomatikleştiren scriptler.</p>
                 <span class="price">1.000 – 5.000 TL</span>
-            </div>
-            <div class="card">
-                <h3>🐛 Hata Düzeltme & Bakım</h3>
-                <p>Mevcut sitenizde/scriptinizde bozuk olan ne varsa bulup düzeltirim. Saatlik veya sabit ücret.</p>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20hata%20d%C3%BCzeltme%20veya%20bak%C4%B1m%20hizmeti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">🐛</div>
+                <h3>Hata Düzeltme & Bakım</h3>
+                <p>Mevcut sitende/scriptinde bozuk olan ne varsa bulup düzeltirim. Saatlik veya sabit ücret.</p>
                 <span class="price">500 TL'den başlayan</span>
-            </div>
-            <div class="card">
-                <h3>📊 Basit Admin Panelleri</h3>
-                <p>Kullanıcı sayısı, kazanç, referans takibi gibi verileri görebileceğiniz basit yönetim panelleri.</p>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20admin%20paneli%20hizmeti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">📊</div>
+                <h3>Admin Panelleri</h3>
+                <p>Kullanıcı sayısı, kazanç, referans takibi gibi verileri görebileceğin basit yönetim panelleri.</p>
                 <span class="price">3.000 – 8.000 TL</span>
-            </div>
-            <div class="card">
-                <h3>🚀 Yayına Alma & Kurulum</h3>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+            <a class="card" href="https://wa.me/905518502395?text=Merhaba%2C%20yay%C4%B1na%20alma%20ve%20kurulum%20hizmeti%20hakk%C4%B1nda%20teklif%20almak%20istiyorum">
+                <div class="ico-wrap">🚀</div>
+                <h3>Yayına Alma & Kurulum</h3>
                 <p>GitHub Pages, Netlify, Vercel gibi ücretsiz hostinglere kurulum + alan adı yönlendirme desteği.</p>
                 <span class="price">750 TL'den başlayan</span>
+                <div class="cta-mini">→ WhatsApp'tan teklif al</div>
+            </a>
+        </div>
+    </section>
+
+    <section id="ornekler" class="reveal">
+        <h2 class="sec-title">Örnek Çalışma Türleri</h2>
+        <p class="sec-sub">Teslim ettiğim işlerin tipik örnekleri — hepsi sana özel özelleştirilir.</p>
+        <div class="mockups">
+            <div class="mockup">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div class="screen">
+                    <h4>🏢 İşletme Tanıtım Sitesi</h4>
+                    <p>Hakkımızda, hizmetler, galeri ve iletişim bölümleri olan kurumsal site.</p>
+                    <div class="skel w80"></div>
+                    <div class="skel w60"></div>
+                    <div class="skel w40"></div>
+                    <span class="btn-demo">Hemen Ara</span>
+                </div>
+            </div>
+            <div class="mockup">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div class="screen">
+                    <h4>🎮 Oyun Ödül Sayfası</h4>
+                    <p>Kayıt formu, geri sayım, referans sayacı ve ödül teslim ekranı.</p>
+                    <div class="skel w60"></div>
+                    <div class="skel w80"></div>
+                    <div class="skel w40"></div>
+                    <span class="btn-demo">Kazan →</span>
+                </div>
+            </div>
+            <div class="mockup">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div class="screen">
+                    <h4>📊 Admin Paneli</h4>
+                    <p>Günlük kullanıcı, toplam kazanç ve referans grafikleri tek ekranda.</p>
+                    <div class="skel w80"></div>
+                    <div class="skel w60"></div>
+                    <div class="skel w40"></div>
+                    <span class="btn-demo">Görüntüle</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="steps">
-        <h2>Nasıl Çalışır?</h2>
-        <div class="step">
-            <div><strong>1. İsteğini Yaz</strong><br><span style="color:var(--muted);font-size:14px">Ne istediğini ve bütçeni kısaca anlat.</span></div>
-        </div>
-        <div class="step">
-            <div><strong>2. Teklif Al</strong><br><span style="color:var(--muted);font-size:14px">İşin kapsamına göre net fiyat ve teslim süresi verilir.</span></div>
-        </div>
-        <div class="step">
-            <div><strong>3. Teslim Al</strong><br><span style="color:var(--muted);font-size:14px">Tamamlanınca dosyaları/hali hazır siteyi teslim ederim. Revizeli.</span></div>
+    <section id="surec" class="reveal">
+        <h2 class="sec-title">Nasıl Çalışır?</h2>
+        <p class="sec-sub">3 basit adımda işin tamamlanır.</p>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <div><h3>İsteğini Yaz</h3><p>Ne istediğini ve bütçeni kısaca anlat. WhatsApp'tan tek mesaj yeterli.</p></div>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <div><h3>Teklif Al</h3><p>İşin kapsamına göre net fiyat ve teslim süresi verilir. Sürpriz ücret yok.</p></div>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <div><h3>Teslim Al</h3><p>Tamamlanınca dosyaları/hazır siteyi teslim ederim. Revizyon hakkı dahildir.</p></div>
+            </div>
         </div>
     </section>
 
-    <section class="cta">
+    <section id="sss" class="reveal">
+        <h2 class="sec-title">Sık Sorulan Sorular</h2>
+        <p class="sec-sub">Merak ettiklerini burada bul, bulamazsan sor.</p>
+        <details>
+            <summary>Ödeme nasıl yapılıyor?</summary>
+            <p>İş başlangıcında %50, teslimde %50 şeklinde çalışıyorum. Papara, banka havalesi veya kapıda değil — dijital ödeme yöntemleriyle.</p>
+        </details>
+        <details>
+            <summary>Ne kadar sürede teslim edilir?</summary>
+            <p>Basit siteler 1-3 gün, script ve bot işleri 3-7 gün sürer. Acil işler için ek ücretle hızlı teslim mümkün.</p>
+        </details>
+        <details>
+            <summary>Kodları bana veriyor musun?</summary>
+            <p>Evet, tüm dosyaları ve kaynak kodu teslim ederim. İstersen kendi hostingine kurulum desteği de veririm.</p>
+        </details>
+        <details>
+            <summary>Domain ve hosting ücreti ne kadar?</summary>
+            <p>GitHub Pages, Netlify gibi ücretsiz seçeneklerle başlayabilirsin. Kendi alan adın istersen yıllık ~400-600 TL ek maliyet olur.</p>
+        </details>
+        <details>
+            <summary>Revizyon yapıyor musun?</summary>
+            <p>Her işte 2 tur revizyon dahildir. Teslimden sonra ufak düzeltmeler ücretsizdir.</p>
+        </details>
+    </section>
+
+    <section class="cta reveal">
         <h2>Hemen Başlayalım</h2>
-        <p style="color:var(--muted)">Aşağıdaki butona tıklayarak WhatsApp üzerinden yazabilir veya e-posta gönderebilirsin.</p>
-        <a href="https://wa.me/905518502395?text=Merhaba%2C%20web%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum">💬 WhatsApp ile Yaz</a>
-        <a href="mailto:emirozdas21@gmail.com" style="margin-left:10px;background:transparent;color:var(--accent);border:1px solid var(--accent)">✉️ E-posta Gönder</a>
+        <p>Aşağıdaki butonlardan birine tıkla — ortalama cevap süresi 1 saat.</p>
+        <div class="btn-row">
+            <a class="btn-wa" href="https://wa.me/905518502395?text=Merhaba%2C%20web%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum">💬 WhatsApp ile Yaz</a>
+            <a class="btn-mail" href="mailto:emirozdas21@gmail.com">✉️ emirozdas21@gmail.com</a>
+        </div>
     </section>
 
 </main>
 
 <footer>
-    © 2026 Web Hizmetleri — Tüm hakları saklıdır.
+    © 2026 Web Hizmetleri — Tüm hakları saklıdır.<br>
+    <a href="https://emirozdas21-web.github.io" style="color:var(--muted)">emirozdas21.github.io</a>
 </footer>
+
+<script>
+    // Scroll reveal animasyonu
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Kartlarda mouse-follow glow efekti
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+    });
+</script>
 
 </body>
 </html>
