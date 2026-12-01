@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Hizmetleri — Site, Script ve Otomasyon</title>
+<meta name="description" content="Basit web siteleri, oyun ödül scriptleri, bot ve otomasyon çözümleri. Hızlı teslim, uygun fiyat.">
+<style>
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --accent: #22d3ee;
+        --accent2: #a78bfa;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+    header {
+        padding: 60px 20px 40px;
+        text-align: center;
+        background: radial-gradient(ellipse at top, #1e293b 0%, var(--bg) 70%);
+    }
+    header h1 {
+        font-size: clamp(26px, 5vw, 42px);
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    header p { color: var(--muted); margin-top: 12px; max-width: 640px; margin-left: auto; margin-right: auto; }
+    .badge-row { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .badge {
+        background: var(--card);
+        border: 1px solid #334155;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+    main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    section { margin: 50px 0; }
+    h2 { font-size: 24px; margin-bottom: 20px; }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: var(--card);
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 24px;
+        transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .price {
+        display: inline-block;
+        margin-top: 12px;
+        background: rgba(34,211,238,.1);
+        color: var(--accent);
+        border: 1px solid rgba(34,211,238,.3);
+        padding: 4px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .steps { counter-reset: step; }
+    .step {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+    }
+    .step::before {
+        counter-increment: step;
+        content: counter(step);
+        min-width: 36px; height: 36px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #0f172a;
+        font-weight: 700;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .cta {
+        text-align: center;
+        background: linear-gradient(135deg, #1e293b, #312e81);
+        border: 1px solid #4338ca;
+        border-radius: 16px;
+        padding: 40px 20px;
+    }
+    .cta a {
+        display: inline-block;
+        margin-top: 16px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        color: #0f172a;
+        font-weight: 700;
+        padding: 14px 32px;
+        border-radius: 999px;
+        text-decoration: none;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 20px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Web Hizmetleri</h1>
+    <p>İşletmeniz veya projeniz için hızlı, temiz ve çalışır web çözümleri. Tek sayfalık sitelerden oyun/ödül scriptlerine kadar.</p>
+    <div class="badge-row">
+        <span class="badge">⚡ Hızlı Teslim</span>
+        <span class="badge">💰 Uygun Fiyat</span>
+        <span class="badge">🔧 Özel Çözüm</span>
+        <span class="badge">🇹🇷 Türkçe Destek</span>
+    </div>
+</header>
+
+<main>
+
+    <section>
+        <h2>Neler Yapıyorum?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🌐 Web Sitesi Kurulumu</h3>
+                <p>İşletmeniz için tanıtım sitesi, landing page veya portfolyo. Mobil uyumlu, hızlı açılan, temiz tasarım.</p>
+                <span class="price">1.500 – 4.000 TL</span>
+            </div>
+            <div class="card">
+                <h3>🎮 Oyun & Ödül Scriptleri</h3>
+                <p>Brawl Stars, Roblox ve benzeri oyunlar için topluluk/ödül sayfaları. Kayıt, referans ve sayaç sistemleriyle.</p>
+                <span class="price">2.000 – 6.000 TL</span>
+            </div>
+            <div class="card">
+                <h3>🤖 Bot & Otomasyon</h3>
+                <p>Telegram/Discord botları, basit veri çekme araçları ve tekrarlayan işleri otomatikleştiren scriptler.</p>
+                <span class="price">1.000 – 5.000 TL</span>
+            </div>
+            <div class="card">
+                <h3>🐛 Hata Düzeltme & Bakım</h3>
+                <p>Mevcut sitenizde/scriptinizde bozuk olan ne varsa bulup düzeltirim. Saatlik veya sabit ücret.</p>
+                <span class="price">500 TL'den başlayan</span>
+            </div>
+            <div class="card">
+                <h3>📊 Basit Admin Panelleri</h3>
+                <p>Kullanıcı sayısı, kazanç, referans takibi gibi verileri görebileceğiniz basit yönetim panelleri.</p>
+                <span class="price">3.000 – 8.000 TL</span>
+            </div>
+            <div class="card">
+                <h3>🚀 Yayına Alma & Kurulum</h3>
+                <p>GitHub Pages, Netlify, Vercel gibi ücretsiz hostinglere kurulum + alan adı yönlendirme desteği.</p>
+                <span class="price">750 TL'den başlayan</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps">
+        <h2>Nasıl Çalışır?</h2>
+        <div class="step">
+            <div><strong>1. İsteğini Yaz</strong><br><span style="color:var(--muted);font-size:14px">Ne istediğini ve bütçeni kısaca anlat.</span></div>
+        </div>
+        <div class="step">
+            <div><strong>2. Teklif Al</strong><br><span style="color:var(--muted);font-size:14px">İşin kapsamına göre net fiyat ve teslim süresi verilir.</span></div>
+        </div>
+        <div class="step">
+            <div><strong>3. Teslim Al</strong><br><span style="color:var(--muted);font-size:14px">Tamamlanınca dosyaları/hali hazır siteyi teslim ederim. Revizeli.</span></div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Hemen Başlayalım</h2>
+        <p style="color:var(--muted)">Aşağıdaki butona tıklayarak WhatsApp üzerinden yazabilir veya e-posta gönderebilirsin.</p>
+        <a href="https://wa.me/905518502395?text=Merhaba%2C%20web%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum">💬 WhatsApp ile Yaz</a>
+        <a href="mailto:emirozdas21@gmail.com" style="margin-left:10px;background:transparent;color:var(--accent);border:1px solid var(--accent)">✉️ E-posta Gönder</a>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Web Hizmetleri — Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
